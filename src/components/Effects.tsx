@@ -1,0 +1,35 @@
+'use client';
+import {useEffect,useRef} from 'react';
+import {motion,useReducedMotion} from 'motion/react';
+export function HeroLight(){
+ const ref=useRef<HTMLDivElement>(null);
+ useEffect(()=>{
+  const light=ref.current, area=light?.parentElement;
+  if(!light||!area)return;
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+  const coarse=window.matchMedia('(pointer: coarse)');
+  if(reduced.matches||coarse.matches)return;
+  let targetX=area.clientWidth*.68,targetY=area.clientHeight*.43;
+  let x=targetX,y=targetY,frame=0;
+  const tick=()=>{
+   x+=(targetX-x)*.105;y+=(targetY-y)*.105;
+   light.style.setProperty('--glow-x',`${x}px`);
+   light.style.setProperty('--glow-y',`${y}px`);
+   if(Math.abs(targetX-x)>.2||Math.abs(targetY-y)>.2)frame=requestAnimationFrame(tick);
+   else frame=0;
+  };
+  const move=(event:PointerEvent)=>{
+   const bounds=area.getBoundingClientRect();
+   targetX=event.clientX-bounds.left;targetY=event.clientY-bounds.top;
+   light.dataset.active='true';
+   if(!frame)frame=requestAnimationFrame(tick);
+  };
+  const leave=()=>{light.dataset.active='false'};
+  area.addEventListener('pointerenter',move);
+  area.addEventListener('pointermove',move);
+  area.addEventListener('pointerleave',leave);
+  return()=>{area.removeEventListener('pointerenter',move);area.removeEventListener('pointermove',move);area.removeEventListener('pointerleave',leave);cancelAnimationFrame(frame)};
+ },[]);
+ return <div ref={ref} className="hero-light" data-active="false" aria-hidden="true"/>
+}
+export function Reveal({children,className=''}:{children:React.ReactNode;className?:string}){const reduce=useReducedMotion();return <motion.div className={className} initial={reduce?false:{opacity:0,y:35}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.12}} transition={{duration:.7,ease:[.22,1,.36,1]}}>{children}</motion.div>}
