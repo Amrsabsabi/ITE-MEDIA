@@ -1,9 +1,10 @@
-'use client';
+﻿'use client';
 import {useEffect,useRef,useState,type MouseEvent} from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import {usePathname} from 'next/navigation';
 import {ArrowUpRight,ChevronDown,Menu,X,Sun,Moon} from 'lucide-react';
+import {ContactLinks} from './ContactLinks';
 import {copy,type Locale} from '@/content/site';
 import type {ServiceContent} from '@/content/service-model';
 
@@ -49,6 +50,8 @@ export function SiteChrome({locale,services,children}:{locale:Locale;services:Se
       <div className="nav-actions"><Link className="lang-switch" href={`/${locale==='en'?'ar':'en'}${path}`} hrefLang={locale==='en'?'ar':'en'} onClick={switchLanguage}>{t.lang}</Link><button className="icon-button" onClick={toggleTheme} aria-label={t.theme}>{theme==='dark'?<Sun size={18}/>:<Moon size={18}/>}</button><Link className="header-cta" href={`/${locale}/contact`}>{t.cta}<ArrowUpRight size={17}/></Link><button className="icon-button menu-button" onClick={()=>{setMenuOpen(open=>!open);setServicesOpen(false)}} aria-label={menuOpen?t.close:t.menu} aria-expanded={menuOpen}>{menuOpen?<X/>:<Menu/>}</button></div>
     </header>
     <main>{children}</main>
-    <footer className="footer"><div className="footer-top"><div><span className="eyebrow">ITE MEDIA / 2.0</span><h2>{t.footerLine}</h2></div><Link className="circle-link" href={`/${locale}/contact`} aria-label={t.nav.contact}><ArrowUpRight size={30}/></Link></div><div className="footer-service-links"><span className="eyebrow">{t.nav.services}</span><div>{services.map(service=><Link key={service.id} href={`/${locale}/services/${service.id}`}>{service.title}</Link>)}</div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} ITE Media</span><div><Link href={`/${locale}`}>{t.nav.home}</Link><Link href={`/${locale}/services`}>{t.nav.services}</Link>{links.slice(1).map(([href,label])=><Link key={href} href={`/${locale}${href}`}>{label}</Link>)}</div><span>{locale==='en'?'Built for what’s next.':'صُمم للمستقبل.'}</span></div></footer>
+    <footer className="footer"><ContactLinks locale={locale} variant="icons"/><div className="footer-top"><div><span className="eyebrow">ITE MEDIA / 2.0</span><h2>{t.footerLine}</h2></div><Link className="circle-link" href={`/${locale}/contact`} aria-label={t.nav.contact}><ArrowUpRight size={30}/></Link></div><div className="footer-service-links"><span className="eyebrow">{t.nav.services}</span><div>{services.map(service=><Link key={service.id} href={`/${locale}/services/${service.id}`}>{service.title}</Link>)}</div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} ITE Media</span><div><Link href={`/${locale}`}>{t.nav.home}</Link><Link href={`/${locale}/services`}>{t.nav.services}</Link>{links.slice(1).map(([href,label])=><Link key={href} href={`/${locale}${href}`}>{label}</Link>)}</div><span>{locale==='en'?'Built for what’s next.':'صُمم للمستقبل.'}</span></div></footer>
   </>;
 }
+
+

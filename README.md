@@ -1,4 +1,4 @@
-# ITE Media 2.0
+﻿# ITE Media 2.0
 
 A bilingual, theme-aware frontend concept for ITE Media built with Next.js App Router, React, TypeScript, Tailwind CSS, Motion for React, and Lucide icons.
 
@@ -49,3 +49,9 @@ Before production, replace concept work with approved project images and case st
 The frontend consumes `PortfolioRepository` and `ServiceRepository` contracts. Replace the local adapters in `src/data` with API-backed implementations returning the same shapes; the page and gallery components do not need to change. A dashboard can create and edit projects, assign multiple `serviceIds`, upload image/video media to storage and return media URLs, edit English and Arabic fields, set `featured`, reorder with `displayOrder`, manage SEO and external URLs, and publish or unpublish with `publicationStatus`. The frontend only lists published projects. Keep drafts in the API for editors. Stable service slugs in `site.ts` serve as project associations; the service adapter can supply updated names and descriptions. No dashboard, API, database, authentication, or media storage is implemented here.
 
 No backend, dashboard, analytics, deployment, or remote push is included.
+
+
+## Arabic font
+The supplied font/AGCRegular.ttf metadata identifies it as Noor Regular, weight 400, copyright 29Letters / 29LT (2013). Its embedded license limits copying and redistribution and does not establish a web embedding grant. The local frontend loads this exact supplied file through next/font/local for review; obtain written web embedding permission from 29LT before public deployment. The original file is retained in font/. No Medium or Bold files were supplied; Arabic uses the Regular face without synthesized bold.
+
+
