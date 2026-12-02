@@ -34,11 +34,11 @@ export function SiteChrome({locale,services,children}:{locale:Locale;services:Se
   return <>
     <header className="site-header">
       <Link href={`/${locale}`} className="brand" aria-label="ITE Media home"><span className="logo-frame"><Image src="/logo-ite.png" alt="ITE Media" width={42} height={62} priority/></span><span>ITE<span className="brand-light">MEDIA</span><small>CREATIVE STUDIO</small></span></Link>
-      <nav className={menuOpen?'nav-links open':'nav-links'} aria-label={locale==='en'?'Primary navigation':'التنقل الرئيسي'}>
+      <nav className={menuOpen?'nav-links open':'nav-links'} data-lenis-prevent={menuOpen?'':undefined} aria-label={locale==='en'?'Primary navigation':'التنقل الرئيسي'}>
         <Link onClick={closeNavigation} className={path===''?'active':''} href={`/${locale}`}>{t.nav.home}</Link>
         <div ref={groupRef} className={`nav-service-group ${servicesOpen?'is-open':''}`} onMouseEnter={()=>{if(window.matchMedia('(hover:hover)').matches)setServicesOpen(true)}} onMouseLeave={()=>{if(window.matchMedia('(hover:hover)').matches)setServicesOpen(false)}} onBlur={event=>{if(!event.currentTarget.contains(event.relatedTarget))setServicesOpen(false)}}>
           <button ref={triggerRef} type="button" className={path.startsWith('/services')?'active':''} aria-expanded={servicesOpen} aria-controls="services-dropdown" aria-haspopup="true" onClick={()=>setServicesOpen(open=>!open)}>{t.nav.services}<ChevronDown size={14} aria-hidden="true"/></button>
-          <div id="services-dropdown" className="nav-submenu" hidden={!servicesOpen}>
+          <div id="services-dropdown" className="nav-submenu" data-lenis-prevent hidden={!servicesOpen}>
             <div className="nav-submenu-heading"><span className="eyebrow">ITE MEDIA / {t.nav.services}</span><span>07</span></div>
             <div className="nav-submenu-list">{services.map((service,index)=><Link onClick={closeNavigation} key={service.id} href={`/${locale}/services/${service.id}`}><span>{String(index+1).padStart(2,'0')}</span><strong>{service.title}</strong><ArrowUpRight size={15} aria-hidden="true"/></Link>)}</div>
             <Link onClick={closeNavigation} className="nav-submenu-all" href={`/${locale}/services`}>{t.allServices}<ArrowUpRight size={17} aria-hidden="true"/></Link>

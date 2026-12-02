@@ -1,6 +1,6 @@
 'use client';
 import {useEffect,useRef} from 'react';
-import {motion,useReducedMotion} from 'motion/react';
+import {motion,useInView,useReducedMotion} from 'motion/react';
 export function HeroLight(){
  const ref=useRef<HTMLDivElement>(null);
  useEffect(()=>{
@@ -32,4 +32,11 @@ export function HeroLight(){
  },[]);
  return <div ref={ref} className="hero-light" data-active="false" aria-hidden="true"/>
 }
-export function Reveal({children,className=''}:{children:React.ReactNode;className?:string}){const reduce=useReducedMotion();return <motion.div className={className} initial={reduce?false:{opacity:0,y:35}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.12}} transition={{duration:.7,ease:[.22,1,.36,1]}}>{children}</motion.div>}
+type RevealKind='rise'|'soft'|'image'|'line';
+export function Reveal({children,className='',kind='rise',delay=0}:{children:React.ReactNode;className?:string;kind?:RevealKind;delay?:number}){
+ const reduce=useReducedMotion();
+ const ref=useRef<HTMLDivElement>(null);
+ const visible=useInView(ref,{once:true,amount:.08,margin:'0px 0px -36px 0px'});
+ const hidden={rise:{opacity:0,y:24},soft:{opacity:0,y:12},image:{opacity:0,scale:1.035},line:{opacity:0,x:12}}[kind];
+ return <motion.div ref={ref} className={className} initial={false} animate={reduce||visible?{opacity:1,y:0,x:0,scale:1}:hidden} transition={{duration:kind==='image'?.85:.65,delay:Math.min(delay,.28),ease:[.22,1,.36,1]}}>{children}</motion.div>
+}
